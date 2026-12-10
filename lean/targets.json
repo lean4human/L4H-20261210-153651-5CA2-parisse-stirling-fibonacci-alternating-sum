@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153651-5CA2-parisse-stirling-fibonacci-alternating-sum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove both identities for every nonnegative integer $\\ell$.\n\n1. Conjecture 1 concerns the Fibonacci numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,F_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,F_{m+2}.\n$$\n\n2. Conjecture 2 concerns the Lucas numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,L_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,L_{m+2}.\n$$",
+          "title": "Parisse’s Stirling sum conjectures for Fibonacci and Lucas numbers",
+          "value": "The identities rewrite the alternating sums that enter Parisse’s constant terms using the preceding row of second-kind Stirling numbers. The sums on the right sample consecutive indices of the Fibonacci or Lucas sequence."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $\\ell$，下列两个恒等式都成立。\n\n1. 猜想 1 涉及斐波那契数。\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,F_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,F_{m+2}.\n$$\n\n2. 猜想 2 涉及卢卡斯数。\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,L_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,L_{m+2}.\n$$",
+          "title": "Parisse 关于斐波那契数与卢卡斯数的斯特林加权和猜想",
+          "value": "这两个恒等式把 Parisse 加权求和公式常数项中的交错和，改写成使用第二类斯特林数前一行的加权和。等式右侧取斐波那契数列或卢卡斯数列的连续指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniele Parisse"
+        ],
+        "locator": "Daniele Parisse, On Hypersequences of an Arbitrary Sequence and Their Weighted Sums, Integers 24 (2024), Article A70. DOI 10.5281/zenodo.13331499. §4, Conjecture 1 after (4.7) on p. 25 and Conjecture 2 after (4.9) on p. 26. Printed pages match PDF pages. The sequence definitions are (2.6) on p. 4 and (2.10) on p. 7. Second-kind Stirling numbers are defined on p. 13 and appear in (3.14) on p. 15.",
+        "path": "README.md",
+        "prior_credit": "Daniele Parisse proposed both identities in 2024 after deriving weighted sum formulas for the two sequences. Trureturing later proved both conjectures in Lean in the cited declaration.",
+        "revision": "b7e7906f22161923339e6ce1c622258c0c57c285",
+        "sha256": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a"
+      },
+      "state": "preparing",
+      "target_digest": "7c2d4e8009ab8193ce1bba60ef2f9f1a79f8b16db9ee1b32da51498de2fc14f1"
+    }
+  }
 }
