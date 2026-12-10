@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1. Conjecture 1 concerns the Fibonacci numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,F_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,F_{m+2}.\n$$",
+      "id": "conjecture-1-fibonacci",
+      "lean_fragment": "  (∀ l : ℕ,\n      ∑ m ∈ range (l + 1),\n          (-1 : ℤ) ^ m * ((Nat.factorial m * Nat.stirlingSecond (l + 1) (m + 1) : ℕ) : ℤ)\n            * (Nat.fib (2 * m + 2) : ℤ)\n        = (-1 : ℤ) ^ l * ∑ m ∈ range (l + 1),\n            ((Nat.factorial m * Nat.stirlingSecond l m : ℕ) : ℤ) * (Nat.fib (m + 2) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Conjecture 2 concerns the Lucas numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,L_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,L_{m+2}.\n$$",
+      "id": "conjecture-2-lucas",
+      "lean_fragment": "    ∧ (∀ l : ℕ,\n      ∑ m ∈ range (l + 1),\n          (-1 : ℤ) ^ m * ((Nat.factorial m * Nat.stirlingSecond (l + 1) (m + 1) : ℕ) : ℤ)\n            * parisseLucas (2 * m + 2)\n        = (-1 : ℤ) ^ l * ∑ m ∈ range (l + 1),\n            ((Nat.factorial m * Nat.stirlingSecond l m : ℕ) : ℤ) * parisseLucas (m + 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7e7906f22161923339e6ce1c622258c0c57c285",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target requires both equalities for every nonnegative weight degree. It uses the usual Fibonacci and Lucas sequences and states the signed sums as integer equalities.",
+      "credit": "Daniele Parisse posed Conjectures 1 and 2 in Integers 24 (2024), Article A70. The later Trureturing declaration result at the pinned revision gives a positive proof covering both conjectures.",
+      "motivation": "Parisse asks whether the alternating sums in the constant parts of his weighted Fibonacci and Lucas sum formulas can be rewritten using the preceding row of second-kind Stirling numbers.",
+      "statement": "Prove both identities for every nonnegative integer $\\ell$.\n\n1. Conjecture 1 concerns the Fibonacci numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,F_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,F_{m+2}.\n$$\n\n2. Conjecture 2 concerns the Lucas numbers.\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,L_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,L_{m+2}.\n$$",
+      "title": "Parisse’s Stirling sum conjectures for Fibonacci and Lucas numbers"
+    },
+    "zh": {
+      "contribution": "Lean 将两条猜想写成合取，要求每个非负权次数的两条等式都成立。带符号的求和在整数中进行。",
+      "credit": "Daniele Parisse 在 Integers 第 24 卷（2024）A70 提出猜想 1 与 2。Trureturing 后来在固定版本的 result 声明中给出两条猜想的 Lean 证明。",
+      "motivation": "Parisse 在斐波那契与卢卡斯加权求和公式中得到两个交错和，并猜想它们都可用第二类斯特林数的前一行改写。",
+      "statement": "证明对每个非负整数 $\\ell$，下列两个恒等式都成立。\n\n1. 猜想 1 涉及斐波那契数。\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,F_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,F_{m+2}.\n$$\n\n2. 猜想 2 涉及卢卡斯数。\n\n$$\n\\sum_{m=0}^{\\ell}(-1)^m m!\\,S(\\ell+1,m+1)\\,L_{2(m+1)} = (-1)^\\ell \\sum_{m=0}^{\\ell} m!\\,S(\\ell,m)\\,L_{m+2}.\n$$",
+      "title": "Parisse 关于斐波那契数与卢卡斯数的斯特林加权和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153651-5CA2-parisse-stirling-fibonacci-alternating-sum",
+  "review_scope": {
+    "boundary_cases": "At degree zero each range contains only m = 0, with 0! = 1 and Stirling values S(1,1) = S(0,0) = 1. Both sides give F_2 = 1 or L_2 = 3 according to the conjunct.",
+    "correspondence": {
+      "conclusion": "For each sequence the alternating sum uses the shifted row and even index 2(m+1). It equals the degree sign times the sum over the unshifted row with index m+2.",
+      "correspondence": "The natural number binders and Finset.range (l + 1) give precisely the two inclusive sums from zero through the degree. Natural factorials and Stirling products are cast into the integers before signed multiplication.",
+      "definitions": "The definitions are Fibonacci (2.6) on p. 4, Lucas (2.10) on p. 7 and ordinary second-kind Stirling numbers on p. 13. Equation (3.14) on p. 15 confirms the shifted Stirling row and sign on the left.",
+      "hypotheses": "Each identity ranges over every nonnegative integer degree. Both use the prescribed sequences with their fixed initial values and recurrence for nonnegative indices.",
+      "reviewer": "site-review-MOALldxu2ecyuMIhPRUz-31Mvq75_1xhVCYkgepANgk",
+      "scope": "The target combines the two conjectures stated in section 4. Section 4.1 proves the weighted-sum formulas (4.7) and (4.9). The coefficient questions discussed in section 5 are separate.",
+      "source_statement": "The two source obligations are Conjecture 1 following (4.7) on p. 25 and Conjecture 2 following (4.9) on p. 26, each with its own universal quantifier over the nonnegative weight degree."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, factorials, second-kind Stirling numbers and Fibonacci numbers. It defines Lucas numbers locally. The fixed Trureturing theorem is used in the proposed proof.",
+    "domains": "Degrees and both finite summation indices are natural numbers. Signed powers, the Lucas terms, the cast Fibonacci terms and both final sums are in the integers.",
+    "nonvacuity": "There is no premise to discharge before applying either clause at a chosen natural degree. Each range has at least one term, and the index zero and upper endpoint are included.",
+    "preparer": "site-publication-b7e7906f22161923339e6ce1c622258c0c57c285",
+    "reviewer": "site-review-MOALldxu2ecyuMIhPRUz-31Mvq75_1xhVCYkgepANgk",
+    "source_sha256": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a",
+    "target_digest": "7c2d4e8009ab8193ce1bba60ef2f9f1a79f8b16db9ee1b32da51498de2fc14f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniele Parisse"
+    ],
+    "locator": "Daniele Parisse, On Hypersequences of an Arbitrary Sequence and Their Weighted Sums, Integers 24 (2024), Article A70. DOI 10.5281/zenodo.13331499. §4, Conjecture 1 after (4.7) on p. 25 and Conjecture 2 after (4.9) on p. 26. Printed pages match PDF pages. The sequence definitions are (2.6) on p. 4 and (2.10) on p. 7. Second-kind Stirling numbers are defined on p. 13 and appear in (3.14) on p. 15.",
+    "path": "README.md",
+    "prior_credit": "Daniele Parisse proposed both identities in 2024 after deriving weighted sum formulas for the two sequences. Trureturing later proved both conjectures in Lean in the cited declaration.",
+    "revision": "b7e7906f22161923339e6ce1c622258c0c57c285",
+    "sha256": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a"
+  },
+  "source_digest": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a",
+  "sources": {
+    "README.md": {
+      "sha256": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- The Lucas numbers with initial values 2 and 1. -/\ndef parisseLucas : ℕ → ℤ\n  | 0 => 2\n  | 1 => 1\n  | (n + 2) => parisseLucas n + parisseLucas (n + 1)\n\n/-- Parisse, Integers 24 (2024), Article A70, Conjectures 1 and 2. -/\ndef wishpool_target_prop : Prop :=\n  (∀ l : ℕ,\n      ∑ m ∈ range (l + 1),\n          (-1 : ℤ) ^ m * ((Nat.factorial m * Nat.stirlingSecond (l + 1) (m + 1) : ℕ) : ℤ)\n            * (Nat.fib (2 * m + 2) : ℤ)\n        = (-1 : ℤ) ^ l * ∑ m ∈ range (l + 1),\n            ((Nat.factorial m * Nat.stirlingSecond l m : ℕ) : ℤ) * (Nat.fib (m + 2) : ℤ))\n    ∧ (∀ l : ℕ,\n      ∑ m ∈ range (l + 1),\n          (-1 : ℤ) ^ m * ((Nat.factorial m * Nat.stirlingSecond (l + 1) (m + 1) : ℕ) : ℤ)\n            * parisseLucas (2 * m + 2)\n        = (-1 : ℤ) ^ l * ∑ m ∈ range (l + 1),\n            ((Nat.factorial m * Nat.stirlingSecond l m : ℕ) : ℤ) * parisseLucas (m + 2))\n",
+    "state": "preparing",
+    "target_digest": "7c2d4e8009ab8193ce1bba60ef2f9f1a79f8b16db9ee1b32da51498de2fc14f1"
+  },
+  "target_id": "proposition"
+}
