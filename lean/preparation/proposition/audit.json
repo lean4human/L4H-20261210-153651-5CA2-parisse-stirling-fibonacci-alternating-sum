@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At l = 0 both sides reduce to F_2 = 1 because S(1,1) = S(0,0) = 1 and 0! = 1. The upper endpoint m = l is retained for every degree.",
+      "clause": "conjecture-1-fibonacci",
+      "conclusion": "The left uses termwise sign (-1)^m, Stirling row and column (l+1,m+1), and Fibonacci index 2m+2. The right uses (l,m), index m+2 and the single factor (-1)^l.",
+      "definitions": "Nat.fib has the initial values zero and one and uses the recurrence in (2.6). Nat.stirlingSecond is ordinary second-kind Stirling counting, and Nat.factorial supplies m factorial.",
+      "dependencies": "The relevant paper definitions are (2.6), the partition definition on p. 13 and (3.14). The Lean equality uses Mathlib finite sums, integer casts, factorials, Stirling numbers and Nat.fib.",
+      "hypotheses": "The Fibonacci identity uses the specified sequence with recurrence on nonnegative indices, and imposes no lower bound on the degree beyond membership in the natural numbers.",
+      "nonvacuity": "The identity has no antecedent and applies at each natural degree. At degree zero the only summand has coefficient one and yields the nonzero value F_2.",
+      "quantifiers": "The source quantifies over every nonnegative degree. The first forall l : ℕ matches it and both occurrences of range (l + 1) include exactly m = 0 through m = l.",
+      "scope_and_credit": "Parisse proposed this as Conjecture 1 on p. 25 following Theorem 10. The pinned Trureturing result supplies the later positive proof, whose first conjunct covers the whole equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At l = 0 the conjecture has one term on each side, both equal to L_2 = 3. The term L_0 times 0^l belongs to the surrounding equation (4.9).",
+      "clause": "conjecture-2-lucas",
+      "conclusion": "The left uses sign (-1)^m with the shifted Stirling row and Lucas index 2m+2. The right uses sign (-1)^l outside the sum with the preceding row and index m+2.",
+      "definitions": "The local integer sequence parisseLucas starts at 2 and 1 and adds the two previous terms as in (2.10). It shares the ordinary second-kind Stirling and factorial weights with Conjecture 1.",
+      "dependencies": "The statement uses (2.10), the Stirling definition on p. 13 and (3.14). The proof refers to the pinned result and identifies its Lucas recurrence with the local definition by the two base cases and recursive equation.",
+      "hypotheses": "The Lucas sequence is fixed by its initial conditions and its recurrence for nonnegative indices. Every nonnegative degree is admitted without any additional condition.",
+      "nonvacuity": "The clause is a direct integer equality for each natural degree. Its degree-zero summands have coefficient one and both evaluate to the nonzero Lucas term L_2.",
+      "quantifiers": "Conjecture 2 has its own universal degree quantifier over the nonnegative integers. The second forall l : ℕ and both full ranges from m = 0 through m = l preserve that scope.",
+      "scope_and_credit": "Parisse posed Conjecture 2 on p. 26 following Theorem 11. The second conjunct of the pinned Trureturing result gives a later positive proof of the full identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee0664fe25a3e3e19240663208343537f0665e3579d7bdce59472782fa8f2809",
+  "repository": "lean4human/L4H-20261210-153651-5CA2-parisse-stirling-fibonacci-alternating-sum",
+  "reviewer_operation": "site-review-MOALldxu2ecyuMIhPRUz-31Mvq75_1xhVCYkgepANgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement contains both equalities and the shared quantifier over all nonnegative degrees. The first conjunct matches the complete formula in Conjecture 1 on p. 25 and the second matches the complete formula in Conjecture 2 on p. 26. The frozen assumptions agree with the paper definitions and the Lean domains. Each equality retains both inclusive ranges, the factorial weights, the two Stirling rows, both sequence indices and the location of each sign. The Lucas conjecture itself applies at degree zero, including when the separate weighted-sum formula (4.9) has its L_0 correction. The proof in section 4.1 covers Theorems 10 and 11, and the separate coefficient discussion in section 5 concerns recovering rows across degrees.",
+  "source_digest": "85d4172f06667110eda45992be1d73b372ac783f2fc3511ed11feb62f4f1e80a",
+  "target_id": "proposition"
+}
